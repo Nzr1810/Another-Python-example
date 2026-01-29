@@ -1,0 +1,33 @@
+# simple_quality_check.py
+# Basic text quality evaluator
+
+import string
+
+def evaluate_quality(text: str) -> dict:
+    score = 100
+
+    # Penalize missing capitalization
+    if not text or not text[0].isupper():
+        score -= 20
+
+    # Penalize missing punctuation
+    if text and text[-1] not in ".!?":
+        score -= 20
+
+    # Penalize excessive punctuation
+    if any(text.count(p) > 3 for p in "!?"):
+        score -= 10
+
+    # Penalize repeated characters
+    if any(c * 3 in text for c in string.ascii_letters):
+        score -= 10
+
+    return {
+        "text": text,
+        "quality_score": max(score, 0)
+    }
+
+if __name__ == "__main__":
+    sample = "this is a test"
+    result = evaluate_quality(sample)
+    print(result)
